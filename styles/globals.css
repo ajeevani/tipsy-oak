@@ -1,0 +1,39 @@
+/* Import Tailwind CSS (base, components, utilities all included) */
+@import "tailwindcss";
+
+/* Global base styles or resets (if any custom ones needed) */
+body {
+  @apply bg-white text-gray-900 font-sans;  /* Apply some base styles to body */
+}
+
+/* Custom utility classes for animations (added to Tailwind's utilities layer) */
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+  .fade-in-delayed {
+    animation: fadeIn 1s ease-out 1.5s forwards;
+  }
+}
+
+/* Keyframes for the custom fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Custom component styles using Tailwind utilities */
+.splash-heading {
+  @apply text-5xl font-extrabold text-center 
+         bg-gradient-to-r from-red-700 to-red-500 
+         text-transparent bg-clip-text;
+}
+.splash-subtext {
+  @apply mt-4 text-xl text-gray-700;
+}
+
+/* Miscellaneous global tweaks */
+img, iframe {
+  max-width: 100%;
+  display: block;
+}
